@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241018">
+<title>OUR 2026 — Junaid × Anshika</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+:root{--ink:#29151e;--wine:#4a1f32;--wine2:#71364b;--rose:#d99baa;--gold:#c6a66b;--cream:#f8f0e7;--paper:#fffaf4;--muted:#806b70;--line:rgba(74,31,50,.14);--shadow:0 22px 70px rgba(22,8,15,.22)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(ellipse at 15% 10%,#75445a 0,transparent 32%),radial-gradient(ellipse at 90% 90%,#3b1c2b 0,transparent 36%),#241018}
+button{font:inherit}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.petal{position:absolute;top:-35px;width:12px;height:19px;border-radius:90% 10% 90% 10%;background:linear-gradient(135deg,#f7d9df,#c96f8c);opacity:.72;animation:fall linear forwards;filter:drop-shadow(0 2px 2px #30152255)}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:.8}50%{transform:translate3d(var(--drift),55vh,0) rotate(210deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(440deg);opacity:0}}
+.app{height:100dvh;min-height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.top{height:62px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,42px);color:#f8edf0;z-index:10;border-bottom:1px solid #ffffff18;background:#1b0d1499;backdrop-filter:blur(14px)}
+.brand{font:600 15px 'Cormorant Garamond',serif;letter-spacing:.17em}.brand span{color:#e8bdc9}
+.topright{display:flex;align-items:center;gap:12px}.chapter-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#e6cbd3}
+.sound{border:1px solid #ffffff38;background:#ffffff0d;color:#fff;border-radius:30px;padding:8px 12px;font-size:11px;cursor:pointer}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:clamp(12px,2.5vh,28px) clamp(12px,3vw,36px);position:relative}
+.slide{display:none;width:min(100%,980px);height:100%;max-height:790px;position:relative;animation:arrive .62s cubic-bezier(.2,.8,.2,1) both}
+.slide.active{display:flex}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.panel{width:100%;height:100%;min-height:0;overflow:hidden;position:relative;border:1px solid #ffffff30;border-radius:26px;background:linear-gradient(145deg,#fffaf4 0%,#f5e8df 100%);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.panel.dark{background:radial-gradient(ellipse at 80% 10%,#784258 0,transparent 36%),linear-gradient(145deg,#3b1a2a,#1d1018);color:#fff4f0;border-color:#ffffff24}
+.panel:before{content:"";position:absolute;inset:12px;border:1px solid #bd9b7b44;border-radius:18px;pointer-events:none}
+.inner{position:relative;z-index:1;min-height:0;height:100%;padding:clamp(22px,5vw,58px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden}
+.inner.center{align-items:center;text-align:center}
+.kicker{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--wine2);font-weight:700;margin-bottom:15px}
+.dark .kicker{color:#e8b8c7}
+h1,h2,h3,p{margin-top:0}
+h1{font:600 clamp(44px,8vw,92px)/.92 'Cormorant Garamond',serif;letter-spacing:-.035em;margin-bottom:18px}
+h2{font:600 clamp(30px,5.4vw,54px)/1.02 'Cormorant Garamond',serif;margin-bottom:15px;letter-spacing:-.02em}
+h3{font:600 23px 'Playfair Display',serif;margin-bottom:8px}
+.subtitle{font-size:clamp(14px,1.7vw,18px);line-height:1.8;color:#735e63;max-width:660px}
+.dark .subtitle{color:#e8d1d5}
+.rule{width:72px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:12px 0 20px}
+.copy{font-size:clamp(14px,1.45vw,17px);line-height:1.85;max-width:760px;color:#49363c;white-space:normal}
+.copy p{margin:0 0 13px}.dark .copy{color:#f0dfe2}
+.small-note{font-size:12px;line-height:1.7;color:var(--muted)}.dark .small-note{color:#d8bbc4}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #b88a9855;background:#f5e3e7;border-radius:99px;padding:8px 13px;color:#6b3046;font-size:11px;font-weight:700;letter-spacing:.04em}
+.hero-orbit{position:absolute;width:min(55vw,480px);aspect-ratio:1;border:1px solid #d8b6c466;border-radius:50%;right:-10%;top:7%;animation:spin 42s linear infinite}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #d8b6c444;border-radius:50%;inset:12%}
+.hero-orbit:after{inset:25%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-star{position:absolute;color:#eac5ce;font-size:20px;animation:twinkle 2.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin-top:12px}
+.memory{border:1px solid var(--line);background:#fffdf9b8;border-radius:17px;padding:17px 18px;min-width:0;transition:transform .25s,box-shadow .25s}
+.memory:hover{transform:translateY(-4px);box-shadow:0 12px 26px #46223518}
+.memory .emoji{font-size:22px;margin-bottom:7px}.memory strong{display:block;font:600 18px 'Playfair Display',serif;margin-bottom:5px}.memory p{font-size:13px;line-height:1.65;color:#715e62;margin:0}
+.wish-layout{width:100%;display:grid;grid-template-columns:120px 1fr;gap:clamp(16px,4vw,42px);align-items:center}
+.month-number{font:600 clamp(76px,12vw,130px)/.8 'Cormorant Garamond',serif;color:#b57b8c;opacity:.85}
+.month-em{font-size:42px;margin-bottom:10px}
+.wish-text{font:500 clamp(17px,2vw,22px)/1.75 'Playfair Display',serif;color:#49343b;max-width:650px}
+.wish-progress{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a6c7a;margin-top:20px}
+.wish-nav{display:flex;gap:8px;margin-top:16px}
+.mini{border:1px solid #a8798955;background:#fff8f5;color:#69364a;border-radius:12px;padding:9px 13px;font-size:11px;cursor:pointer}
+.mini:hover{background:#f3dfe5}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;width:100%;margin-top:20px}
+.envelope{border:1px solid #d7b9b1;background:linear-gradient(145deg,#fff9f4,#f1dedb);border-radius:16px;padding:20px 14px;text-align:center;cursor:pointer;min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .25s,background .25s}
+.envelope:hover{transform:translateY(-5px) rotate(-1deg)}.envelope .ico{font-size:31px}.envelope strong{font:600 15px 'Playfair Display',serif;color:#633347}.envelope small{font-size:11px;color:#8a6b73}
+.envelope.open{background:#fffdf8;transform:translateY(-3px)}.reveal{display:none;font-size:12px;line-height:1.65;color:#674c55}.envelope.open .reveal{display:block}.envelope.open .hint{display:none}
+.constellation{position:relative;width:100%;height:min(48vh,370px);min-height:220px;border-radius:20px;background:radial-gradient(ellipse at center,#5c2b42,#261321);overflow:hidden;margin-top:12px}
+.starbtn{position:absolute;border:0;background:transparent;color:#ffe3a9;font-size:25px;cursor:pointer;filter:drop-shadow(0 0 8px #f5c77c);animation:pulse 2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.8);opacity:.65}to{transform:scale(1.22);opacity:1}}
+.starbtn span{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:600 10px 'DM Sans';color:#fff4e7;white-space:nowrap;letter-spacing:.04em}
+#memoryReveal{min-height:42px;margin-top:10px;font:500 14px/1.6 'Playfair Display',serif;color:#fff0e6}
+.footer{height:76px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;z-index:10}
+.navbtn{border:1px solid #ffffff48;background:#ffffff12;color:#fff6f3;border-radius:99px;padding:11px 18px;min-width:105px;cursor:pointer;backdrop-filter:blur(10px);transition:.2s;font-size:12px}
+.navbtn.primary{background:#f1d9df;color:#4b2033;border-color:#f1d9df;font-weight:700}.navbtn:disabled{opacity:.25;cursor:default}
+.navbtn:not(:disabled):hover{transform:translateY(-2px);background:#fff;color:#4b2033}
+.progress-wrap{width:min(220px,24vw);height:3px;border-radius:8px;background:#ffffff35;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#d7a8b5,#e4c98e);transition:width .35s}
+.counter{font-size:10px;color:#f4dce3;letter-spacing:.1em;min-width:48px;text-align:center}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,12px);background:#fff8f2;color:#51263a;border-radius:99px;padding:10px 16px;font-size:12px;opacity:0;transition:.3s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.para-slide{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;display:none}.para-slide.active{display:block}.para-slide .panel{height:auto;min-height:100%;overflow:visible}.para-slide .inner{height:auto;min-height:100%;justify-content:flex-start;overflow:visible;width:100%;display:flex;flex-direction:column}.para-slide .copy{flex:none;width:100%;max-width:780px;font-size:clamp(13px,1.45vw,16px);line-height:1.75}.para-slide .copy p{margin-bottom:12px}
+@media(max-width:640px){
+ .top{height:54px;padding:0 15px}.brand{font-size:13px}.chapter-label{font-size:9px}.sound{padding:7px 10px;font-size:10px}
+ .stage{padding:9px}.slide{max-height:none}.panel{border-radius:19px}.panel:before{inset:7px;border-radius:13px}
+ .inner{padding:25px 23px}.columns{grid-template-columns:1fr 1fr;gap:9px}.memory{padding:12px}.memory strong{font-size:15px}.memory p{font-size:11px}
+ .wish-layout{grid-template-columns:66px 1fr;gap:13px}.month-number{font-size:72px}.month-em{font-size:34px}.wish-text{font-size:16px;line-height:1.7}
+ .note-grid{grid-template-columns:1fr;gap:8px;margin-top:12px}.envelope{min-height:82px;flex-direction:row;text-align:left;justify-content:flex-start;padding:12px}.envelope .ico{font-size:24px}.envelope strong{font-size:13px}.envelope small{display:none}.envelope .reveal{font-size:11px}
+ .footer{height:68px;gap:7px}.navbtn{min-width:82px;padding:10px 12px;font-size:11px}.progress-wrap{width:20vw}.counter{min-width:39px}
+ .para-slide .inner{padding:23px 23px;min-height:100%;height:auto;overflow:visible}.para-slide .copy{font-size:12.5px;line-height:1.65;flex:none;width:100%}.para-slide .copy p{margin-bottom:9px}
+}
+@media(max-height:650px){
+ .inner{padding-top:17px;padding-bottom:17px}.kicker{margin-bottom:8px}h2{margin-bottom:8px}.copy{line-height:1.65}.memory{padding:10px}
+ .para-slide{overflow-y:auto}.para-slide .inner{overflow:visible;height:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+.countdown-slide .countdown-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,#75445d 0,transparent 42%),linear-gradient(145deg,#321525,#170d19 75%)}
+.countdown-slide .countdown-panel:after{content:"";position:absolute;inset:18px;border:1px solid #e7c68a55;border-radius:18px;pointer-events:none}
+.countdown-slide .inner{position:relative;z-index:1;gap:8px}
+.countdown-sparkles{font-size:clamp(20px,4vw,32px);letter-spacing:12px;color:#f0d49a;text-shadow:0 0 18px #e9b7c8;animation:sparklePulse 2s ease-in-out infinite alternate}
+.countdown-orbit{display:grid;place-items:center;width:76px;height:76px;margin:2px auto 4px;border:1px solid #e8c78a99;border-radius:50%;font-size:37px;box-shadow:0 0 0 9px #e8c78a0d,0 0 35px #d9a5b866;animation:orbitGlow 3s ease-in-out infinite}
+.countdown-seal{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;color:#f4dce3;font-size:12px;letter-spacing:.13em}
+.countdown-seal span{border-top:1px solid #d8b47788;border-bottom:1px solid #d8b47788;padding:9px 4px}
+#countdown{padding:15px 10px;border:1px solid #e9c98b77;border-radius:22px;background:linear-gradient(135deg,#ffffff12,#e9c98b0c);box-shadow:inset 0 0 28px #e9c98b0c,0 12px 35px #00000035;backdrop-filter:blur(8px)}
+#countdown>div:not(:nth-child(even)){padding:12px 7px;border-radius:15px;background:#fff8f20d;box-shadow:inset 0 0 0 1px #fff4e51c}
+#countdown>div:not(:nth-child(even))>div:first-child{font-variant-numeric:tabular-nums;text-shadow:0 0 20px #f0b9cc;animation:numberGlow 1.8s ease-in-out infinite alternate}
+.countdown-message{border:1px solid #e7c68a88!important;background:#f5e4c51a!important;color:#ffe9c4!important}
+.unlock-hint{font-size:11px;line-height:1.6;color:#e8cbd4;max-width:310px;margin:8px auto 0}
+@keyframes sparklePulse{from{opacity:.55;transform:translateY(0)}to{opacity:1;transform:translateY(-4px)}}
+@keyframes orbitGlow{0%,100%{transform:rotate(-8deg) scale(.96);box-shadow:0 0 0 9px #e8c78a0d,0 0 25px #d9a5b855}50%{transform:rotate(8deg) scale(1.05);box-shadow:0 0 0 13px #e8c78a10,0 0 42px #d9a5b888}}
+@keyframes numberGlow{from{text-shadow:0 0 8px #f0b9cc}to{text-shadow:0 0 24px #ffe0a8,0 0 35px #f0b9cc}}
+
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<div class="app">
+<header class="top"><div class="brand">JUN<span>AID</span> × ANSHIKA</div><div class="topright"><span class="chapter-label" id="chapterLabel">THE BEGINNING</span><button class="sound" id="petalToggle" type="button">🌸 Petals: ON</button></div></header>
+<main class="stage" id="stage">
+<section class="slide active" data-label="THE BEGINNING"><div class="panel dark"><div class="hero-orbit"></div><span class="hero-star" style="top:18%;left:18%">✦</span><span class="hero-star" style="top:72%;right:18%;animation-delay:1s">✧</span><div class="inner center"><div class="kicker">A little archive of a whole year ✨</div><h1>OUR<br>2026</h1><div class="rule"></div><p class="subtitle">Junaid × Anshika<br>A year of little stories, unexpected moments, growing up and memories worth keeping. 🥂</p><div style="margin-top:26px"><span class="pill">✦ PRESS NEXT TO BEGIN ✦</span></div><p class="small-note" style="margin-top:20px">A personal yearbook • made with care 💌</p></div></div></section>
+
+<section class="slide" data-label="BEFORE THE YEAR"><div class="panel"><div class="inner"><div class="kicker">Chapter 01 · Before the year began 🕰️</div><h2>Some stories start<br>before the calendar does...</h2><div class="rule"></div><div class="copy"><p>Ours didn't suddenly appear in January 2026....there was a whole little history before that....</p><p>There was 9th standard, being classmates, those first feelings and then the school change in 12th....for a while, it felt like the story might simply stop there....but life had other plans, and somehow our paths crossed again.... 🛤️✨</p></div><span class="pill">A story with a prologue 📚</span></div></div></section>
+
+<section class="slide" data-label="JANUARY 18"><div class="panel"><div class="inner"><div class="kicker">18 January · Scribble day 🖊️</div><h2>Two words.<br>One very convenient excuse.</h2><div class="rule"></div><div class="copy"><p>That lab coat incident....“solace” and “ephemeral”....a couple of words that somehow became the beginning of so many conversations.... 🥼💬</p><p>And yes, the wrong-word situation was a pretty useful excuse to text u....sometimes a tiny thing is all it takes to start a whole chapter.... 😭💌</p></div><div class="columns"><div class="memory"><div class="emoji">🥼</div><strong>The lab coat</strong><p>Where a random scribble became a memory.</p></div><div class="memory"><div class="emoji">💬</div><strong>The first excuse</strong><p>One message turned into many conversations.</p></div></div></div></div></section>
+
+<section class="slide" data-label="JANUARY 22"><div class="panel dark"><div class="inner center"><div class="kicker">22 January · A new little beginning 💗</div><div style="font-size:48px;margin-bottom:12px">💞</div><h2>And then...<br>we officially became us.</h2><div class="rule"></div><p class="subtitle">A date that gave the year a different meaning....and made all the ordinary days feel a little less ordinary.... 💗🌷</p><div class="pill" style="margin-top:18px">22 · 01 · 2026 ✨</div></div></div></section>
+
+<section class="slide" data-label="OUR LITTLE UNIVERSE"><div class="panel"><div class="inner"><div class="kicker">Chapter 02 · Our little universe 🌍</div><h2>Little scenes.<br>Big memories.</h2><div class="rule"></div><div class="columns">
+<div class="memory"><div class="emoji">🧪</div><strong>Physics practical</strong><p>That practical, the help, and the little moments around it.</p></div>
+<div class="memory"><div class="emoji">🍩</div><strong>Self-study sessions</strong><p>Donuts, studying till late, feeding each other and sharing a spoon.</p></div>
+<div class="memory"><div class="emoji">🚌</div><strong>Those bus rides</strong><p>Those familiar rides, the conversations and the little moments along the way.</p></div>
+<div class="memory"><div class="emoji">🌉</div><strong>Chetak Bridge</strong><p>Walking, talking and that first time holding hands there.</p></div>
+</div></div></div></section>
+
+<section class="slide" data-label="THINGS THAT WERE SO US"><div class="panel"><div class="inner"><div class="kicker">The tiny details 💫</div><h2>Things that were<br>so us...</h2><div class="rule"></div><div class="copy"><p>Accidental telepathy....random conversations....inside jokes....and those moments when neither of us needed a long explanation.... 🧠💫</p><p>Sometimes it was just a look, a silly sentence or a completely unrelated topic that somehow became a whole conversation.... 😭</p><p>And yes, even a nano eye contact could do its work....ifykyk.... 👀</p></div><div class="pill">Small moments, permanent shelf space 🧸</div></div></div></section>
+
+<section class="slide" data-label="THE LITTLE DETAILS"><div class="panel"><div class="inner"><div class="kicker">A few things I noticed 🌷</div><h2>Not just the big moments...</h2><div class="rule"></div><div class="columns">
+<div class="memory"><div class="emoji">😊</div><strong>Your smile</strong><p>The kind of little detail that could change the mood of an ordinary day.</p></div>
+<div class="memory"><div class="emoji">🎧</div><strong>Your voice</strong><p>Something familiar in the middle of a busy day.</p></div>
+<div class="memory"><div class="emoji">💬</div><strong>Your way of talking</strong><p>The expressions, the random topics and the way a conversation could keep going.</p></div>
+<div class="memory"><div class="emoji">🌱</div><strong>Your own person</strong><p>Your curiosity, ambitions, habits and the person u keep becoming.</p></div>
+</div></div></div></section>
+
+<section class="slide" data-label="OUR YEAR IN MOMENTS"><div class="panel"><div class="inner"><div class="kicker">Chapter 03 · The year in moments 🗓️</div><h2>A year doesn't fit<br>inside a timeline...</h2><div class="rule"></div><div class="copy"><p>It lives in the small things too....the study talks, the plans, the bus rides, the jokes, the days that went perfectly and the days that needed a little more patience.... 🚌📚💭</p><p>We spoke about studies, college, careers, future plans and places we wanted to visit....there were so many possibilities in those conversations.... 🎓🗺️✨</p></div><div class="columns"><div class="memory"><div class="emoji">📚</div><strong>Growing & learning</strong><p>JEE, boards, study sessions and figuring out what comes next.</p></div><div class="memory"><div class="emoji">🗺️</div><strong>Imagining ahead</strong><p>College, new places, walks and the many plans we talked about.</p></div></div></div></div></section>
+
+<section class="slide" data-label="A MEMORY CONSTELLATION"><div class="panel dark"><div class="inner"><div class="kicker">A new little feature · Tap the stars 🌌</div><h2>Our memory constellation</h2><p class="subtitle">Some memories don't need a photograph....tap a star and let it bring one back. ✨</p><div class="constellation">
+<button class="starbtn" style="left:15%;top:22%" data-memory="18 January — the lab coat, the scribbles and the first excuse to text. 🥼">✦<span>18 JAN</span></button>
+<button class="starbtn" style="left:48%;top:13%;animation-delay:.6s" data-memory="22 January — the day we officially became us. 💗">✧<span>22 JAN</span></button>
+<button class="starbtn" style="left:75%;top:31%;animation-delay:1s" data-memory="Physics practical — a little help and a memory that stayed. 🧪">✦<span>PRACTICAL</span></button>
+<button class="starbtn" style="left:27%;top:63%;animation-delay:.3s" data-memory="Those self-study sessions, donuts and sharing food. 🍩">✧<span>SELF-STUDY</span></button>
+<button class="starbtn" style="left:67%;top:70%;animation-delay:1.3s" data-memory="Chetak Bridge — walking, talking and holding hands. 🌉">✦<span>CHETAK</span></button>
+</div><div id="memoryReveal">Choose any star to reveal a memory.... 💫</div></div></div></section>
+
+<section class="slide" data-label="NOT EVERY CHAPTER WAS EASY"><div class="panel"><div class="inner"><div class="kicker">Chapter 04 · The honest pages 🕯️</div><h2>Not every chapter<br>was easy...</h2><div class="rule"></div><div class="copy"><p>There were misunderstandings, difficult conversations, moments when we didn't quite understand each other and things that could have been handled better.... 🌧️🕯️</p><p>There were times when communication, reassurance, trust, personal space and priorities needed more care....and there were feelings on both sides that deserved to be heard.... 🗣️🤍</p><p>I don't want to rewrite those moments or pretend they didn't happen....they were part of the year too.... 📖🌱</p></div><span class="pill">Honesty belongs in the archive too 🤍</span></div></div></section>
+
+<section class="slide" data-label="WHAT THE YEAR TAUGHT"><div class="panel"><div class="inner"><div class="kicker">A little growth 🌱</div><h2>Things worth carrying forward...</h2><div class="rule"></div><div class="columns">
+<div class="memory"><div class="emoji">🗣️</div><strong>Communicate clearly</strong><p>Say what matters instead of expecting someone to guess.</p></div>
+<div class="memory"><div class="emoji">🕊️</div><strong>Respect space</strong><p>Care and independence can exist together.</p></div>
+<div class="memory"><div class="emoji">🤝</div><strong>Build trust</strong><p>Let actions, honesty and consistency do the talking.</p></div>
+<div class="memory"><div class="emoji">🌿</div><strong>Keep growing</strong><p>Make room for studies, ambitions and becoming yourself.</p></div>
+</div></div></div></section>
+
+<section class="slide" data-label="TWELVE WISHES"><div class="panel dark"><div class="inner center"><div class="kicker">Chapter 05 · A little wish for every month 🌸</div><div style="font-size:48px">🗓️💌</div><h2>12 months.<br>12 little wishes.</h2><div class="rule"></div><p class="subtitle">One month at a time....no crowded list, no rushing through them....just twelve separate wishes for the year ahead.</p><span class="pill" style="margin-top:18px">Let's turn the calendar ✨</span></div></div></section>
+
+<section class="slide countdown-slide" data-label="THE COUNTDOWN"><div class="panel dark countdown-panel"><div class="inner center"><div class="kicker">THE GATE TO 2027 · YOUR NEXT CHAPTER 🔐</div><div class="countdown-sparkles" aria-hidden="true">✦ ✧ ✨ ✧ ✦</div><div class="countdown-orbit" aria-hidden="true">🌙</div><h2>Something beautiful<br>is waiting...</h2><p class="subtitle">The twelve wishes are sealed for now. When the clock hits zero, the gates open and 2027 begins. 💌</p><div class="countdown-seal">🔒 <span>12 WISHES · SEALED WITH LOVE</span> 🔒</div><div id="countdown" style="display:flex;gap:clamp(8px,3vw,24px);justify-content:center;align-items:center;margin:24px 0 12px;width:100%;flex-wrap:wrap">
+<div style="min-width:65px"><div id="cdDays" style="font:600 clamp(34px,6vw,58px) 'Cormorant Garamond';color:#f5d7df">--</div><div class="small-note">DAYS</div></div>
+<div style="font:600 28px 'Cormorant Garamond';color:#d9b7c1">:</div>
+<div style="min-width:65px"><div id="cdHours" style="font:600 clamp(34px,6vw,58px) 'Cormorant Garamond';color:#f5d7df">--</div><div class="small-note">HOURS</div></div>
+<div style="font:600 28px 'Cormorant Garamond';color:#d9b7c1">:</div>
+<div style="min-width:65px"><div id="cdMinutes" style="font:600 clamp(34px,6vw,58px) 'Cormorant Garamond';color:#f5d7df">--</div><div class="small-note">MINUTES</div></div>
+<div style="font:600 28px 'Cormorant Garamond';color:#d9b7c1">:</div>
+<div style="min-width:65px"><div id="cdSeconds" style="font:600 clamp(34px,6vw,58px) 'Cormorant Garamond';color:#f5d7df">--</div><div class="small-note">SECONDS</div></div>
+</div><div id="countdownMessage" class="pill countdown-message" style="margin-top:14px">🔐 Unlocking at 1 January 2027 · 12:00 AM IST 💗</div><div id="unlockHint" class="unlock-hint">Keep this page open... the wishes are waiting for their moment ✨</div></div></div></section>
+
+<section class="slide" data-label="JANUARY WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for January · 01 / 12</div><div class="wish-layout"><div><div class="month-em">❄️</div><div class="month-number">01</div></div><div><h2>A positive beginning</h2><div class="rule"></div><div class="wish-text">May ur year start on a positive note...and may u manage JEE prep and all the other things achche se...I hope u find ur rhythm and start the year with confidence....</div><div class="wish-progress">MONTH 1 OF 12 · JANUARY</div></div></div></div></div></section><section class="slide" data-label="FEBRUARY WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for February · 02 / 12</div><div class="wish-layout"><div><div class="month-em">💌</div><div class="month-number">02</div></div><div><h2>Boards season</h2><div class="rule"></div><div class="wish-text">Boards ka time rahega ig...just like last year...so once again, ALL THE BEST 👍🏻 💋...I hope everything goes smoothly and u do amazingly well....</div><div class="wish-progress">MONTH 2 OF 12 · FEBRUARY</div></div></div></div></div></section><section class="slide" data-label="MARCH WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for March · 03 / 12</div><div class="wish-layout"><div><div class="month-em">📚</div><div class="month-number">03</div></div><div><h2>One step closer</h2><div class="rule"></div><div class="wish-text">Probably the month for preparing for the April attempt...I know things might get a little hectic...but I'm always here whenever u feel low....</div><div class="wish-progress">MONTH 3 OF 12 · MARCH</div></div></div></div></div></section><section class="slide" data-label="APRIL WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for April · 04 / 12</div><div class="wish-layout"><div><div class="month-em">🎯</div><div class="month-number">04</div></div><div><h2>The final JEE attempt</h2><div class="rule"></div><div class="wish-text">Finally, that last JEE attempt...I genuinely wish u ace it...and ik u will...u have that potential, Anshika....</div><div class="wish-progress">MONTH 4 OF 12 · APRIL</div></div></div></div></div></section><section class="slide" data-label="MAY WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for May · 05 / 12</div><div class="wish-layout"><div><div class="month-em">🏫</div><div class="month-number">05</div></div><div><h2>The college hunt</h2><div class="rule"></div><div class="wish-text">College hunting begins...may we find a good same college 😭...such a despo I'm...but honestly, I hope we get some good options and things work out well....</div><div class="wish-progress">MONTH 5 OF 12 · MAY</div></div></div></div></div></section><section class="slide" data-label="JUNE WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for June · 06 / 12</div><div class="wish-layout"><div><div class="month-em">🌻</div><div class="month-number">06</div></div><div><h2>Things get clearer</h2><div class="rule"></div><div class="wish-text">As far as ik, college will probably get confirmed by now...I hope u get a college that's genuinely good for u...with opportunities and an environment where u can grow....</div><div class="wish-progress">MONTH 6 OF 12 · JUNE</div></div></div></div></div></section><section class="slide" data-label="JULY WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for July · 07 / 12</div><div class="wish-layout"><div><div class="month-em">🧳</div><div class="month-number">07</div></div><div><h2>Getting ready</h2><div class="rule"></div><div class="wish-text">College prep 😭...I wish u never have to compromise on the things u genuinely want to do...may u get the freedom and opportunities to explore everything that interests u....</div><div class="wish-progress">MONTH 7 OF 12 · JULY</div></div></div></div></div></section><section class="slide" data-label="AUGUST WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for August · 08 / 12</div><div class="wish-layout"><div><div class="month-em">🚗</div><div class="month-number">08</div></div><div><h2>A new chapter begins</h2><div class="rule"></div><div class="wish-text">College admission process...which probably means a LOT of travelling...and I still hope our parents didn't meet each other 😭🙏🏻...jokes apart, I hope everything goes smoothly....</div><div class="wish-progress">MONTH 8 OF 12 · AUGUST</div></div></div></div></div></section><section class="slide" data-label="SEPTEMBER WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for September · 09 / 12</div><div class="wish-layout"><div><div class="month-em">🦋</div><div class="month-number">09</div></div><div><h2>New beginnings</h2><div class="rule"></div><div class="wish-text">Maybe college will finally start around this time...new surroundings, new people and new experiences...I hope u find plenty of things that make u excited about this chapter of life....</div><div class="wish-progress">MONTH 9 OF 12 · SEPTEMBER</div></div></div></div></div></section><section class="slide" data-label="OCTOBER WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for October · 10 / 12</div><div class="wish-layout"><div><div class="month-em">🍂</div><div class="month-number">10</div></div><div><h2>Finding your place</h2><div class="rule"></div><div class="wish-text">As far as ik, this month might be a busy one...settling into college, getting used to the routine and meeting new people...I hope everything falls into place and we never become distant....</div><div class="wish-progress">MONTH 10 OF 12 · OCTOBER</div></div></div></div></div></section><section class="slide" data-label="NOVEMBER WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for November · 11 / 12</div><div class="wish-layout"><div><div class="month-em">🎂</div><div class="month-number">11</div></div><div><h2>YOUR BIRTHDAY MONTH</h2><div class="rule"></div><div class="wish-text">Ur HBD month, bbg 😭💗...and this time, it's going to be something crazy and different from all those everyday special-day surprises...I'm not revealing anything more...WAIT FOR IT....</div><div class="wish-progress">MONTH 11 OF 12 · NOVEMBER</div></div></div></div></div></section><section class="slide" data-label="DECEMBER WISH"><div class="panel"><div class="inner"><div class="kicker">A wish for December · 12 / 12</div><div class="wish-layout"><div><div class="month-em">🎆</div><div class="month-number">12</div></div><div><h2>Another year, another chapter</h2><div class="rule"></div><div class="wish-text">And just like that, 2027 comes to an end...I hope this year turns out to be better than the previous one...I hope u meet good people, find a lovely circle and experience things worth remembering...and lastly, I hope we get to create many more memories along the way....</div><div class="wish-progress">MONTH 12 OF 12 · DECEMBER</div></div></div></div></div></section>
+<section class="slide" data-label="A TIME CAPSULE"><div class="panel"><div class="inner"><div class="kicker">A little time capsule 🔐</div><h2>Open a note...</h2><p class="subtitle">Three tiny reminders from this year....tap each envelope when u feel like it. 💌</p><div class="note-grid">
+<button class="envelope" type="button"><span class="ico">✉️</span><span><strong>For an ordinary day</strong><small class="hint">Tap to open</small><span class="reveal">Even an ordinary day can become a memory worth keeping....notice the little good things. 🌷</span></span></button>
+<button class="envelope" type="button"><span class="ico">🗝️</span><span><strong>For a difficult day</strong><small class="hint">Tap to open</small><span class="reveal">Take things one step at a time....u don't have to figure out the whole future in one day. 🌱</span></span></button>
+<button class="envelope" type="button"><span class="ico">⭐</span><span><strong>For the future</strong><small class="hint">Tap to open</small><span class="reveal">Keep making plans, exploring places and becoming the person u want to be....there is so much ahead. ✨</span></span></button>
+</div></div></div></section>
+
+<section class="slide" data-label="BEFORE THE NEW YEAR"><div class="panel dark"><div class="inner center"><div class="kicker">One last pause... ⏳</div><div style="font-size:45px">✨</div><h2>And now,<br>a new year is here.</h2><p class="subtitle">Before the next chapter begins, there's one message I wanted to leave here....</p><div class="pill" style="margin-top:20px">A note for Anshika 💗</div></div></div></section>
+
+<section class="slide para-slide" data-label="A NEW YEAR MESSAGE"><div class="panel"><div class="inner"><div class="kicker">A message for the new year 💌</div><h2>Happy New Year, Anshika.</h2><div class="rule"></div><div class="copy">
+<p>Happy New Year, Anshika. 🎆🎉💗🌷✨</p>
+<p>Here we are. Another year has begun. 🥂🎇🌟</p>
+<p>It's strange to think about how much a single year can hold. If someone had told me at the beginning of 2026 that this year would give me so many memorieess, so many littlw stories and so many experiences with u, I would probably never let this year end 💭💗✨🥹🌸</p>
+<p>From the scribble day on Jan 18...that lab coat incident...when a few words on a lab coat somehow became the beginning of so many convos nd a year full of memories to Jan 22, when we officially became usss.... From those bus rides, that physics practical incident....u wrote mine...our self-study sessions ....all those times we studied together...i really love to teach u nd the little moments when we shared foodd to all those random convoss that could go on forever..... There were so many moments which can look ordinary for someone but not uss ....even a nano eye contact was fucking enough to do it's work... ifykyk</p>
+<p>We also spoke about so many things beyond just the presenttt.... Studies..clg....career....future plans....places we wanted to visit and all those little possibilities we imagined...... Somewhere between all those conversations....2026 became a year that held much more than I could have expected... 🗓️💫💗🌷</p>
+<p>Ofc not every part of our journey was easy... There were misunderstandings, difficult Convoz , moments when we didn't quite understand each other nd things that could have been handled better.. . But I don't want to erase those parts either...They were part of the year....and they taught me things about communication, patience, understanding and the importance of how we treat the people who matter to uss..kinda upgrade for me 🧠🌱✨💗</p>
+<p>And now, a new year is here. 🎇🎊🥂</p>
+<p>Anshika, I genuinely hope 2027 brings u closer to everything you've been working towards.... I hope ur studies go well, ur dreams get bigger, ur efforts pay off and u get opportunities that make u excited nd curious abt what's ahead.... I hope u get to explore new places, experience new things, make wonderful memories and have countless reasons to be proud of urself. 🌍✈️📚🌈💐✨
+<p>I hope the year is gentle with u when things get difficult and gives u plenty of reasons to smile when things go right.... And most importantly, I hope u never lose the person u r while becoming the person u want to be. 🦋🌱💖✨
+<p>I don't know what every chapter of this new year will look like, but I sincerely wish that it brings u happiness, peace, growth and all the good things u deserve. 🌸🌷💫💗
+<p>Thank u for being a part of my 2026 story, Anshika. Some chapters were beautiful, some were complicated, but none of those memories need to be denied for the year to mean something. 🕊️🤍🌙✨
+<p>2026 will always be a year I remember. And I hope 2027 becomes a year u remember for all the right reasons. 🎆💌💗🥂
+<p>Happy New Year 💗🎉🎇🌷✨🥂💞</p>
+<p>— Brownie 🧸💌</p>
+</div></div></div></section>
+
+<section class="slide" data-label="THE FINAL FRAME"><div class="panel dark"><div class="hero-orbit"></div><div class="inner center"><div class="kicker">The end of one chapter · The start of another 🌅</div><h2>2026 — SAVED.</h2><h2 style="color:#e8b8c7">2027 — LOADING...</h2><div class="rule"></div><p class="subtitle">Thank u for being part of this chapter....wishing u a year full of growth, good surprises and beautiful new memories. ✨</p><div style="font:600 25px 'Cormorant Garamond';margin-top:20px">JUNAID × ANSHIKA</div><div style="font-size:24px;margin-top:12px">💗 🌷 ✨</div><button class="pill" id="replay" style="margin-top:24px;cursor:pointer">↺ Replay the year</button></div></div></section>
+</main>
+<footer class="footer"><button class="navbtn" id="prev" type="button">← Back</button><div class="progress-wrap"><div class="progress" id="progress"></div></div><span class="counter" id="counter">01 / 00</span><button class="navbtn primary" id="next" type="button">Next →</button></footer>
+<div class="toast" id="toast">🌸 Petals are floating...</div>
+</div>
+<script>
+(()=>{
+const slides=[...document.querySelectorAll('.slide')], label=document.getElementById('chapterLabel'), progress=document.getElementById('progress'), counter=document.getElementById('counter'), prev=document.getElementById('prev'), next=document.getElementById('next'), stage=document.getElementById('stage');
+let index=0,petalsOn=true, startX=0,startY=0;
+const countdownIndex=slides.findIndex(s=>s.dataset.label==='THE COUNTDOWN');
+let unlocked=false;
+function show(n){
+ if(!unlocked && countdownIndex>=0 && n>countdownIndex){
+   index=countdownIndex;
+   const hint=document.getElementById('unlockHint');
+   if(hint)hint.textContent='🔒 Still sealed... the wishes unlock when the countdown reaches zero. ✨';
+   n=countdownIndex;
+ }
+ index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index){s.style.animation='none';void s.offsetWidth;s.style.animation='';}});label.textContent=slides[index].dataset.label||'OUR 2026';progress.style.width=((index+1)/slides.length*100)+'%';counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=index===0;
+ if(!unlocked && index===countdownIndex){
+   next.textContent='🔒 Sealed';
+   next.disabled=true;
+ }else{
+   next.disabled=false;
+   next.textContent=index===slides.length-1?'↺ Replay':'Next →';
+ }
+}
+prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>index===slides.length-1?show(0):show(index+1));document.getElementById('replay').addEventListener('click',()=>show(0));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}});
+stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)show(index+(dx<0?1:-1))},{passive:true});
+document.querySelectorAll('.envelope').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('open')));
+document.querySelectorAll('.starbtn').forEach(b=>b.addEventListener('click',()=>{document.getElementById('memoryReveal').textContent=b.dataset.memory;}));
+const petals=document.getElementById('petals');function petal(){if(!petalsOn||document.hidden)return;let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.setProperty('--drift',(Math.random()*150-75)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';p.style.opacity=(.35+Math.random()*.45);p.style.transform='scale('+(0.55+Math.random()*.8)+')';petals.appendChild(p);setTimeout(()=>p.remove(),14500)}
+let petalTimer=setInterval(petal,850);for(let i=0;i<5;i++)setTimeout(petal,i*220);
+document.getElementById('petalToggle').addEventListener('click',e=>{petalsOn=!petalsOn;e.currentTarget.textContent=petalsOn?'🌸 Petals: ON':'🌸 Petals: OFF';if(!petalsOn)petals.innerHTML='';else{for(let i=0;i<5;i++)setTimeout(petal,i*200)}});
+function updateCountdown(){
+ const target=Date.parse('2027-01-01T00:00:00+05:30');
+ const remaining=Math.max(0,target-Date.now());
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor((remaining%86400000)/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0')};
+ put('cdDays',days);put('cdHours',hours);put('cdMinutes',minutes);put('cdSeconds',seconds);
+ const msg=document.getElementById('countdownMessage');
+ if(msg&&remaining===0)msg.textContent='🎉 THE GATES ARE OPEN · HAPPY NEW YEAR 2027! 💗✨';
+ if(remaining===0 && !unlocked){
+   unlocked=true;
+   const hint=document.getElementById('unlockHint');
+   if(hint)hint.textContent='✨ The seal has opened. Your twelve wishes are waiting... 💌';
+   const seal=document.querySelector('.countdown-seal');
+   if(seal)seal.innerHTML='🔓 <span>UNSEALED · 2027 IS YOURS TO EXPLORE</span> 🎉';
+   if(index===countdownIndex){
+     show(countdownIndex+1);
+   }else{
+     next.disabled=false;
+     if(index===countdownIndex)next.textContent='Open 2027 ✨';
+   }
+ }
+}
+updateCountdown();setInterval(updateCountdown,1000);
+show(0);
+})();
+</script>
+</body></html>
